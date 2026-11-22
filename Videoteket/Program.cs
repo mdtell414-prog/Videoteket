@@ -17,7 +17,8 @@ try
         Console.WriteLine("1. Search for a movie");
         Console.WriteLine("2. Show all movies");
         Console.WriteLine("3. Rent a movie");
-        Console.WriteLine("4. Exit");
+        Console.WriteLine("4. Show overdue rentals");
+        Console.WriteLine("5. Exit");
         Console.Write("Choose an option: ");
 
         string choice = Console.ReadLine() ?? "";
@@ -35,6 +36,10 @@ try
             RentMovie(connection);
         }
         else if (choice == "4")
+        {
+           OverdueRentals.Show(connection);
+        }
+        else if (choice == "5")
         {
             Console.WriteLine("Goodbye!");
             running = false;
