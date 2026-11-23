@@ -1,12 +1,9 @@
-﻿
-using MySqlConnector;
+﻿using MySqlConnector;
 using Videoteket.Services;
 
 string connectorString =
 Environment.GetEnvironmentVariable("VIDEOTEKET_CONNECTION")
 ?? throw new Exception("Database connection is missing.");
-
-Console.WriteLine($"Connection variable length: {connectorString.Length}");
 
 try
 {
@@ -43,9 +40,9 @@ try
         }
         else if (choice == "4")
         {
-           OverdueRentals.Show(connection);
+            OverdueRentals.Show(connection);
         }
-        else if(choice== "5")
+        else if (choice == "5")
         {
             DeleteMovie.Run(connection);
         }
